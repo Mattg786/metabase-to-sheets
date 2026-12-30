@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test",
     "build:site": "node scripts/build-site.js",
+    "verify": "npm test && npm run build:site",
     "dev": "wrangler dev --local --ip 127.0.0.1",
     "deploy:dry-run": "wrangler deploy --dry-run"
   },

@@ -41,7 +41,6 @@ test('the sheet menu and Sync now call the mocked Metabase API', () => {
   };
 
   const context = {
-    URL,
     SpreadsheetApp: {
       getUi() {
         return ui;
@@ -92,6 +91,7 @@ test('the sheet menu and Sync now call the mocked Metabase API', () => {
   };
 
   vm.createContext(context);
+  assert.equal(typeof context.URL, 'undefined');
   for (const file of ['Lib.js', 'Main.js']) {
     const code = fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
     vm.runInContext(code, context, { filename: file });

@@ -314,3 +314,38 @@ test('feedback scrolls into view and sits above the action buttons', () => {
   assert.match(markup, /id="pricing-hint"[^]*\/pricing/);
   assert.match(markup, /--accent: #0a716f/);
 });
+
+test('failed save and sync keep every field the user just typed', () => {
+  const ui = openSidebar();
+  ui.nodes['base-url'].value = 'https://example.metabaseapp.com/question/42';
+  ui.nodes['api-key'].value = 'mb_typed_key_12345';
+  ui.nodes['card-id'].value = '42';
+  ui.nodes['sheet-name'].value = 'Results';
+  ui.nodes.schedule.value = 'daily';
+  ui.nodes['licence-key'].value = 'mts_typed_licence';
+
+  ui.nodes.save.listeners.click();
+  ui.calls.at(-1).success({
+    ok: false,
+    error: 'That looks like a question URL. Enter the Metabase site URL, and put the question ID in the question field.',
+    state: savedState(),
+  });
+  assert.match(ui.nodes.error.textContent, /question URL/);
+  assert.equal(ui.nodes['base-url'].value, 'https://example.metabaseapp.com/question/42');
+  assert.equal(ui.nodes['api-key'].value, 'mb_typed_key_12345');
+  assert.equal(ui.nodes['card-id'].value, '42');
+  assert.equal(ui.nodes['sheet-name'].value, 'Results');
+  assert.equal(ui.nodes.schedule.value, 'daily');
+  assert.equal(ui.nodes['licence-key'].value, 'mts_typed_licence');
+
+  ui.nodes.sync.listeners.click();
+  ui.calls.at(-1).success({
+    ok: false,
+    error: 'Metabase rejected the API key (401).',
+    state: savedState(),
+  });
+  assert.match(ui.nodes.error.textContent, /401/);
+  assert.equal(ui.nodes['base-url'].value, 'https://example.metabaseapp.com/question/42');
+  assert.equal(ui.nodes['api-key'].value, 'mb_typed_key_12345');
+  assert.equal(ui.nodes['card-id'].value, '42');
+});
