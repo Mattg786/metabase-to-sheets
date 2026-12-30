@@ -1,9 +1,3 @@
-/*
-  Metabase to Sheets site.
-  Palette: paper #f6f9fc, ink #183344, teal #0a716f (actions), grid #cad8e1 (rules),
-  pale #e7f0f7 (quiet surfaces), orange #b55218 (keyboard focus only).
-  One left edge: every block sits inside .page-width and is left aligned.
-*/
 :root {
   --paper: #f6f9fc;
   --ink: #183344;
@@ -68,7 +62,6 @@ a:hover { color: var(--ink); }
   margin: 0 auto;
 }
 
-/* Header, shared status line, footer */
 .header-inner {
   display: flex;
   flex-wrap: wrap;
@@ -127,7 +120,6 @@ a:hover { color: var(--ink); }
 .footer-inner p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
-/* Type */
 h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 h1 { font-size: clamp(2rem, 3.4vw, 3.1rem); max-width: 18ch; }
 h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
@@ -135,7 +127,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 
 .lede { max-width: 56ch; margin: var(--space-3) 0 0; color: var(--muted); font-size: 1.15rem; }
 
-/* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-4); }
 
 .button {
@@ -157,7 +148,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 .button.secondary { background: transparent; color: var(--teal); }
 .button.secondary:hover { background: var(--white); color: var(--teal-dark); }
 
-/* Home hero */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -228,7 +218,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 
 .flow figcaption { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
 
-/* Sections */
 .section { padding: var(--space-6) 0; border-top: 1px solid var(--grid); }
 .section.band { background: var(--white); }
 .section-tight { padding: var(--space-5) 0 0; }
@@ -249,7 +238,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-3) var(--space-6); }
 .split-body p { margin: 0 0 var(--space-2); color: var(--muted); max-width: 62ch; }
 
-/* Inner page hero and prose share one left edge */
 .page-hero { padding: var(--space-5) 0 0; }
 
 .prose { max-width: 68ch; padding: var(--space-5) 0 0; }
@@ -263,7 +251,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 .errors dt { margin-top: var(--space-2); font-weight: 700; }
 .errors dd { margin: 2px 0 0; }
 
-/* Pricing: two plans split by one rule */
 .plans {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -282,7 +269,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 .plans-note { max-width: 68ch; margin: var(--space-2) 0 0; color: var(--muted); }
 .plans + .plans-note { margin-top: var(--space-3); }
 
-/* Payment confirmation page */
 .status-box { max-width: 640px; margin-top: var(--space-3); padding: var(--space-2) 20px; border-left: 4px solid var(--grid); background: var(--blue); }
 .status-box.is-pending { border-left-color: var(--teal); }
 .status-box.is-error { border-left-color: #b03a3a; background: var(--error-bg); color: var(--error-ink); }
@@ -329,7 +315,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Waitlist form */
 .waitlist {
   max-width: 36rem;
   margin-top: var(--space-4);

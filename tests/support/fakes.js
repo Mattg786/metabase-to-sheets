@@ -1,6 +1,7 @@
 'use strict';
 
 function createMemorySheet(name, initialValues, options) {
+  let currentName = name;
   const opts = options || {};
   let maxRows = opts.maxRows || 1000;
   let maxColumns = opts.maxColumns || 26;
@@ -61,7 +62,10 @@ function createMemorySheet(name, initialValues, options) {
 
   return {
     getName() {
-      return name;
+      return currentName;
+    },
+    setName(nextName) {
+      currentName = nextName;
     },
     getSheetId() {
       return sheetId;

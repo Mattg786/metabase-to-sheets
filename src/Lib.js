@@ -453,7 +453,6 @@ function interpretQueryResponse(response, apiKey) {
   if (status === 0) {
     return failure('Metabase could not be reached. Check the site URL and try again.');
   }
-  // 200 is the completed JSON export. 202 means Metabase has not finished.
   if (status !== 200) {
     return statusError(status, apiKey, response.body, {
       notFound: 'Metabase could not find that question (404).',
@@ -574,11 +573,8 @@ function setCellTextFormat(sheet, row, column) {
   }
 }
 
-/**
- * Apply "@" text format BEFORE writing values.
- * All-string columns are formatted as a column. Mixed columns format each
- * string cell so numbers stay numbers and strings stay literal.
- */
+// Format string cells as "@" before setValues so Sheets keeps leading zeros
+// as text while numbers in mixed columns stay numbers.
 function applyTextNumberFormats(sheet, values) {
   if (!values.length || typeof sheet.getRange !== 'function') return;
   var width = values[0].length;
@@ -668,15 +664,6 @@ function clearBackupBlock(sheet, backup) {
   if (!backup) return;
   sheet.getRange(1, 1, backup.rows, backup.cols).clearContent();
 }
-
-/**
- * Write the table starting at A1.
- * Clears only the previously synced block for this configuration, not the whole data range.
- * Headers come only from the result. No extra columns are added.
- * String cells are formatted as text before writing, and strings that start
- * with = + - or @ are apostrophe-prefixed so Sheets keeps them literal.
- * Empty results clear only the previously synced block, never getDataRange.
- */
 
 function writeTable(sheet, table, limits) {
   var maxRows = limits && limits.maxRows ? limits.maxRows : MAX_RESULT_ROWS;
@@ -997,7 +984,6 @@ function licenceStatusLine(access) {
   return (access.active ? 'Pro' : 'Free plan') + '. ' + licenceUserText(access.reason, access.active);
 }
 
-// Display only: picks the sidebar style for the licence line. It does not change access.
 function licenceTone(access) {
   if (isNoLicenceAccess(access)) return 'none';
   if (access.active) return access.stale ? 'fallback' : 'active';
@@ -1218,7 +1204,6 @@ function checkScheduleLicence(schedule, licenceKey, services, options) {
   return { ok: false, error: message, proRequired: proRequired, access: checked.access, cache: checked.cache };
 }
 
-// Display only: flags the plan restriction so the sidebar can show it as a notice.
 function licenceFailure(checked) {
   var result = failure(checked.error);
   if (checked.proRequired) result.proRequired = true;

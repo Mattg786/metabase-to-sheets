@@ -1,6 +1,6 @@
 # Payments and licence setup
 
-This branch prepares the payment path. It does not create Stripe accounts, products, prices, subscriptions, Payment Links, webhooks, secrets, Cloudflare resources, or paid infrastructure. It does not deploy the website. The Stripe account for this product is still pending; never use the tutoring account.
+The Stripe account for this product is still pending; never use the tutoring account.
 
 ## Hosting and card boundary
 
@@ -37,6 +37,6 @@ The API preserves the existing paths: `/api/licence`, `/api/webhook`, `/api/paym
 
 No Stripe account has been signed into and no live Stripe calls have been made for this task.
 
-## Licence cache
+## Data retention and privacy boundaries
 
-The Apps Script cache is per Google user. A valid response is cached for 24 hours. An unreachable or malformed response can use the last valid active result for at most 7 days without moving its timestamp. An explicit inactive or configuration response revokes Pro immediately. Changing or clearing the key deletes the old cache. The server has no licence database or arbitrary inactive-user cache. Hosting request-log retention, Stripe record retention, and support mailbox retention remain subject to those providers' controls. The add-on does not store spreadsheet contents on the server.
+The server has no licence database or arbitrary inactive-user cache. Hosting request-log retention, Stripe record retention, and support mailbox retention remain subject to those providers' controls. The add-on does not store spreadsheet contents on the server.
